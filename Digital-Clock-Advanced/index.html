@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Chrono — Smart Clock Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Chrono home"><span class="brand-icon">◷</span><span>chrono<span class="brand-dot">.</span></span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-view="clock"><span>◷</span> Dashboard</button>
+        <button class="nav-item" data-view="stopwatch"><span>⏱</span> Stopwatch</button>
+        <button class="nav-item" data-view="timer"><span>◴</span> Countdown</button>
+        <button class="nav-item" data-view="alarms"><span>♧</span> Alarms</button>
+        <button class="nav-item" data-view="world"><span>◎</span> World clock</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-icon">✦</span><p>Make every<br><strong>second count.</strong></p></div>
+        <button class="theme-toggle" id="themeToggle"><span id="themeIcon">☾</span><span id="themeText">Dark mode</span><span class="toggle-track"><i></i></span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="topEyebrow">YOUR PERSONAL TIME HUB</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="topbar-right"><span class="live-indicator"><i></i> LIVE</span><div class="avatar">C</div></div>
+      </header>
+
+      <section class="view active" id="view-clock">
+        <div class="welcome-row"><div><p class="muted" id="greeting">Good evening</p><h2>Make today count<span class="accent">.</span></h2></div><div class="date-chip" id="dateChip">Loading date...</div></div>
+        <div class="clock-card">
+          <div class="card-top"><span class="section-kicker">LOCAL TIME</span><span class="timezone-pill">◉ YOUR DEVICE TIME ZONE</span></div>
+          <div class="clock-face"><div class="time" id="clock">00:00:00</div><span class="ampm" id="ampm">AM</span></div>
+          <div class="clock-footer"><span id="fullDate">Loading date...</span><button class="text-button" id="formatBtn">24-hour format ↗</button></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">QUICK ACCESS</p><h2>Your time tools</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="stopwatch"><span class="quick-icon violet">⏱</span><span><strong>Stopwatch</strong><small>Track every moment</small></span><b>↗</b></button>
+          <button class="quick-card" data-go="timer"><span class="quick-icon orange">◴</span><span><strong>Countdown</strong><small>Stay on schedule</small></span><b>↗</b></button>
+          <button class="quick-card" data-go="alarms"><span class="quick-icon green">♧</span><span><strong>Alarms</strong><small>Never miss a thing</small></span><b>↗</b></button>
+          <button class="quick-card" data-go="world"><span class="quick-icon blue">◎</span><span><strong>World clock</strong><small>Time around the globe</small></span><b>↗</b></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-stopwatch">
+        <div class="tool-card">
+          <p class="section-kicker">PRECISION TIME TRACKING</p><div class="stopwatch-display" id="stopwatchDisplay">00:00:00.00</div>
+          <div class="control-row"><button class="primary-btn" id="swStart">Start</button><button class="secondary-btn" id="swLap" disabled>Lap</button><button class="secondary-btn" id="swReset">Reset</button></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Lap history</h2></div></div>
+        <div class="list-card" id="laps"><p class="empty-state">Your lap times will appear here.</p></div>
+      </section>
+
+      <section class="view" id="view-timer">
+        <div class="tool-card">
+          <p class="section-kicker">COUNT DOWN TO THE MOMENT</p>
+          <div class="timer-display" id="timerDisplay">05:00</div>
+          <div class="timer-inputs"><label>Hours<input type="number" id="timerHours" min="0" max="99" value="0"></label><label>Minutes<input type="number" id="timerMinutes" min="0" max="59" value="5"></label><label>Seconds<input type="number" id="timerSeconds" min="0" max="59" value="0"></label></div>
+          <div class="control-row"><button class="primary-btn" id="timerStart">Start timer</button><button class="secondary-btn" id="timerReset">Reset</button></div>
+          <p class="helper-text" id="timerStatus" aria-live="polite">Set a duration and start the countdown.</p>
+        </div>
+      </section>
+
+      <section class="view" id="view-alarms">
+        <div class="tool-card compact-tool"><p class="section-kicker">CREATE A REMINDER</p>
+          <form id="alarmForm" class="alarm-form"><label>Alarm time<input type="time" id="alarmTime" required></label><label>Label<input type="text" id="alarmLabel" maxlength="32" placeholder="e.g. Study break"></label><button class="primary-btn" type="submit">＋ Add alarm</button></form>
+          <p class="helper-text">Keep this page open for alarms to trigger. Browser notifications require permission.</p>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR SCHEDULE</p><h2>Active alarms</h2></div></div>
+        <div class="list-card" id="alarmList"><p class="empty-state">No alarms yet. Add one above.</p></div>
+      </section>
+
+      <section class="view" id="view-world">
+        <div class="section-heading"><div><p class="eyebrow">ACROSS THE GLOBE</p><h2>World clock</h2><p class="muted">Compare the current time in different cities.</p></div></div>
+        <div class="world-grid" id="worldGrid"></div>
+      </section>
+
+      <footer class="footer"><span>CHRONO <span class="accent">●</span> SMART CLOCK</span><span>Designed to make time work for you.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
